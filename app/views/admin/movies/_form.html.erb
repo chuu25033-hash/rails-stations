@@ -1,0 +1,36 @@
+<%= form_with model: [:admin, movie] do |form| %>
+  <% if movie.errors.any? %>
+    <ul>
+      <% movie.errors.each do |error| %>
+        <li><%= error.message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div>
+    <%= form.label :name, "タイトル" %>
+    <%= form.text_field :name, maxlength: 160, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :year, "公開年" %>
+    <%= form.text_field :year, maxlength: 45 %>
+  </div>
+
+  <div>
+    <%= form.label :description, "説明" %>
+    <%= form.text_area :description, rows: 5 %>
+  </div>
+
+  <div>
+    <%= form.label :image_url, "画像URL" %>
+    <%= form.url_field :image_url, maxlength: 150 %>
+  </div>
+
+  <div>
+    <%= form.label :is_showing, "上映中" %>
+    <%= form.check_box :is_showing %>
+  </div>
+
+  <%= form.submit submit_label %>
+<% end %>

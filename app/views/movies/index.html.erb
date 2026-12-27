@@ -1,0 +1,10 @@
+<h1>映画作品リスト</h1>
+
+<ul>
+  <% @movies.each do |movie| %>
+    <li>
+      <p><%= movie.name %></p>
+      <%= image_tag movie.image_url, alt: movie.name, width: 200 if movie.image_url.present? %>
+    </li>
+  <% end %>
+</ul>
